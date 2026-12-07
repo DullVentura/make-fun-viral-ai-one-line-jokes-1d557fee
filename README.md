@@ -18,6 +18,8 @@ python3 main.py
 
 Writes the joke to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`):
 one line, 62 characters, plain UTF-8 text. Python 3.13, standard library only.
+`main.py` validates the joke before writing (length 1–280, single line, non-blank)
+and verifies the write by reading it back.
 
 License: MIT (see `LICENSE`).
 
