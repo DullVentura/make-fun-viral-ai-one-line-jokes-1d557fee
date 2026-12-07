@@ -24,8 +24,13 @@ def check_joke(text: str) -> str | None:
     return None
 
 
+def validate(text: str) -> tuple[str | None, int]:
+    """Validate the joke; return (error or None, char count)."""
+    return check_joke(text), len(text)
+
+
 def main() -> int:
-    error = check_joke(JOKE)
+    error, n_chars = validate(JOKE)
     if error is not None:
         print(error, file=sys.stderr)
         return 1
@@ -39,6 +44,7 @@ def main() -> int:
         if f.read() != JOKE:
             print("joke did not round-trip", file=sys.stderr)
             return 1
+    print(f"joke OK: {n_chars} chars, 1 line", file=sys.stderr)
     return 0
 
 
